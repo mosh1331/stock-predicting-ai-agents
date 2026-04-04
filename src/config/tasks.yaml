@@ -1,0 +1,30 @@
+technical_analysis_task:
+  description: >
+    Analyze the 30-day history for {stock_symbol}.
+    1. Calculate RSI, MACD, and EMA (9, 21, 50).
+    2. Calculate the Average True Range (ATR) to measure daily volatility.
+    3. Identify 'Support' and 'Resistance' zones.
+    4. Determine if the current setup is a 'Mean Reversion' or 'Trend Following' play.
+  expected_output: >
+    A report containing the current trend, key price levels, and a volatility score.
+  agent: data_analyst
+
+sentiment_analysis_task:
+  description: >
+    Search for recent news and social sentiment for {stock_symbol}.
+    Identify any 'Catalysts' (earnings, news, product launches) occurring in the next 30 days.
+  expected_output: >
+    A summary of market sentiment and a list of upcoming dated events that could impact price.
+  agent: sentiment_analyst
+
+final_recommendation_task:
+  description: >
+    Synthesize all data to provide a 'Swing Trade Blueprint'.
+    Must include:
+    - Target Entry Price.
+    - Take Profit & Stop Loss levels.
+    - **Estimated Hold Duration**: Based on ATR and distance to target, estimate if this trade will take 3-5 days, 1-2 weeks, or up to a month.
+    - **Confidence Score**: (1-10) based on how well the technicals and sentiment align.
+  expected_output: >
+    A JSON object containing entry, exit, stop_loss, estimated_days, and confidence.
+  agent: trading_strategist
